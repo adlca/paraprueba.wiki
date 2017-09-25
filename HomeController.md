@@ -3,70 +3,44 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
-using Usermodel=NowItLastTry.Models.User;
+using Model;
 
-
-namespace NowItLastTry.Controllers
+namespace MiPrimerProyectoMVC.Controllers
 {
     public class HomeController : Controller
     {
-        private Usuario usuario = new Usuario();
-        // GET: Home
+        private Alumno alumno = new Alumno();
+
         public ActionResult Index()
         {
-            return View();
+            return View(alumno.Listar());
         }
 
-        public ActionResult Userlist()
-        {
-            
-            
-
-            //ViewBag.listaenvio = new User().ListaUsuarios();
-
-            
-            return View(Usermodel.ListaUsuarios());
-        }
-
-        public ActionResult Listadistinta()
-        {
-            
-
-            return View(new Usermodel().ListaUsuariosnostatic());
-        }
-
-        public ActionResult traerUsuario(int id=0)
-        {
-
-
-            ViewBag.id = id;
-
-
-            return View(new Usermodel().oneUser()); 
-        }
-
-        public ActionResult grabarUsuario(int id)
-        {
-
-            return Redirect("~/home/index");
-        }
-
-        //------ultimas vistas
-
+        // home/ver/1
         public ActionResult Ver(int id)
         {
-            return View(usuario.obtenerUSuario(id));
+            return View(alumno.Obtener(id));
         }
 
-        public ActionResult Mostrar()
+        public ActionResult Crud(int id = 0)
         {
-            return View(usuario.nuevaListaUsuarios());
+            return View(
+                id == 0 ? new Alumno()
+                        : alumno.Obtener(id)
+            );
         }
 
-        public ActionResult Crud(int id=0)
+        public ActionResult Guardar(Alumno model)
         {
-            return View();
+            model.Guardar();
+            return Redirect("~/home");
         }
-        
+
+        public ActionResult Eliminar(int id)
+        {
+            alumno.id = id;
+            alumno.Eliminar();
+            return Redirect("~/home");
+        }
     }
 }
